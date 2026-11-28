@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#044a36">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sokol Hisab">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Sokol Hisab</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#cfe2d6;--card:#eef5f0;--ink:#082b20;--muted:#40635a;--line:#a4c5b3;--green:#044a36;--green2:#0a7550;--red:#a8142a;--dark:#044a36;--darkink:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#04130e;--card:#082519;--ink:#e3f2e9;--muted:#8cb09f;--line:#134030;--green:#12906a;--green2:#0a6b4a;--red:#c42d44;--dark:#0a6b4a;--darkink:#fff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#04130e;--card:#082519;--ink:#e3f2e9;--muted:#8cb09f;--line:#134030;--green:#12906a;--green2:#0a6b4a;--red:#c42d44;--dark:#0a6b4a;--darkink:#fff;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 16px}
+[hidden]{display:none!important}
+main{max-width:600px;margin:0 auto;padding:20px 0 48px}
+h1,h2,h3{margin:0;font-weight:700}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#033a2a,#066246);color:#fff;border-radius:20px;padding:28px 22px 26px;margin-bottom:20px;box-shadow:0 8px 24px rgba(3,58,42,.45)}
+.hero:after{content:"";position:absolute;right:-30px;top:50%;width:170px;height:170px;margin-top:-85px;border-radius:50%;background:var(--red);box-shadow:0 0 0 12px rgba(255,255,255,.14)}
+.logo{position:relative;z-index:1;font-size:clamp(56px,18vw,96px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.tag{position:relative;z-index:1;margin:8px 0 0;max-width:24ch;opacity:.95}
+.entry{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--green2);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,106,78,.1)}
+.entry:nth-of-type(2){border-left-color:var(--red)}
+.entry small{color:var(--red);font-weight:700;font-size:13px}
+.entry h2{font-size:21px;margin:0}.entry p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.back{display:inline-block;text-decoration:none;color:#fff;font-weight:700;background:var(--green);border-radius:10px;padding:7px 14px;margin-bottom:14px}
+.title{font-size:27px;margin-bottom:6px;color:var(--green);border-bottom:4px solid var(--red);display:inline-block;padding-bottom:2px}
+.block-title{font-size:20px;margin:22px 0 8px;color:var(--green)}
+.input{background:var(--card);border:2px solid var(--green2);border-radius:14px;padding:14px;margin-bottom:14px}
+label{display:block;font-weight:700;margin-bottom:6px}
+.row{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;font:inherit;font-size:26px;font-weight:700;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button{font:inherit;cursor:pointer;background:var(--red);color:#fff;border:0;border-radius:10px;padding:0 16px;font-weight:700}
+.hint{color:var(--muted);font-size:13px;margin:8px 0 0}
+.chk{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:10px}
+.chk input{width:22px;height:22px;accent-color:var(--red)}
+.part{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green2);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.part h3{font-size:18px}.part .f{color:var(--muted);font-size:13px;margin-bottom:6px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px dashed var(--line)}
+.ln b{font-variant-numeric:tabular-nums}.ln.s{border-top:2px solid var(--green2);font-weight:700}
+.grand{background:linear-gradient(135deg,var(--dark),var(--green2));color:var(--darkink);border-radius:14px;border-bottom:5px solid var(--red);padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
+.grand strong{font-size:clamp(24px,7vw,34px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;text-align:right}
+.empty{text-align:center;color:var(--muted);padding:16px 0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.input .row+label{margin-top:12px}.note{background:var(--bg);border-left:4px solid var(--red);padding:6px 10px;border-radius:6px;font-size:14px;margin-top:6px}
+.landing{min-height:92vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative;overflow:hidden}
+.landing .logo{font-size:clamp(88px,28vw,170px);color:var(--green)}
+.landing:before{content:"";position:absolute;right:-90px;top:8%;width:300px;height:300px;border-radius:50%;background:var(--red);opacity:.92;z-index:-1;box-shadow:0 0 0 22px rgba(0,106,78,.16)}
+.landing .tag{color:var(--ink);font-size:18px;max-width:26ch;margin:6px 0 28px}
+.start{display:inline-block;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:22px;padding:14px 30px;border-radius:14px;border-bottom:5px solid var(--red);box-shadow:0 8px 20px rgba(3,58,42,.45)}
+.wrap{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}.wrap .entry{flex:1;margin:0}
+.mv{display:flex;flex-direction:column;gap:6px;justify-content:center}.mv button{padding:6px 12px;font-size:18px;background:var(--green)}.mv button:disabled{opacity:.3;cursor:default}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts button{padding:10px 14px;background:var(--green)}
+.added{background:var(--card);border:2px solid var(--red);border-radius:14px;padding:12px 14px;margin-top:14px}
+.added-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.added-top h3{font-size:18px;color:var(--green)}
+.rm{padding:6px 12px;font-size:14px}
+.added input.wide{display:block;width:100%;margin-top:6px;margin-bottom:12px}
+.added .block-title{font-size:17px}
+.wrap{display:block;margin-bottom:12px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .12s,box-shadow .12s}
+.wrap.lift{transform:scale(1.03);box-shadow:0 12px 28px rgba(0,0,0,.3);opacity:.93;position:relative;z-index:2}
+.mk{border-style:dashed;border-left-style:dashed;border-left-color:var(--red)}
+.steps{font-weight:700;color:var(--red);margin-bottom:8px}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ops button{padding:14px 0;font-size:28px;background:var(--card);color:var(--ink);border:2px solid var(--green2)}
+.ops button.on{background:var(--green);color:#fff}
+.nav{display:flex;gap:8px;margin:6px 0 20px}.nav button{padding:12px 22px;background:var(--green)}
+.nav .ghost,.ghost{background:var(--card);color:var(--ink);border:2px solid var(--green2)}
+.err{color:var(--red);font-weight:700;margin:8px 0 0}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.box{background:var(--card);border-radius:16px;padding:18px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:10px;border-bottom:5px solid var(--red)}
+.box h3{margin:0 0 4px;font-size:18px;color:var(--green)}.box button{padding:13px}
+.box .del{background:var(--red)}
+.hero .logo{font-size:clamp(38px,11vw,60px)}.landing .logo{line-height:.95}
+</style>
+</head>
+<body>
+<main id="landing"><div class="landing"><h1 class="logo">Sokol<br>Hisab</h1><p class="tag">Stamp, registration and local fees for land deals, worked out in one step.</p><a class="start" href="#home">হিসাব শুরু করুন</a></div></main>
+<main id="home" hidden><div class="hero"><h1 class="logo">Sokol Hisab</h1><p class="tag">Press and hold a section, then drag it to move it.</p></div><div id="list"></div><a class="entry mk" id="mk" href="#create"><small>নতুন</small><h2>নিজের সেকশন তৈরি করুন</h2><p>Build your own calculation step by step. Hold one of your sections still to update or delete it.</p></a></main>
+<main id="create" hidden><a class="back" href="#home">← Home</a><br><h1 class="title">নিজের সেকশন তৈরি করুন</h1><div id="wiz"></div></main>
+<div class="overlay" id="menu" hidden><div class="box"><h3 id="mt"></h3><button type="button" class="del" id="mdel">মুছে ফেলুন · Delete</button><button type="button" id="mupd">আপডেট · Update</button><button type="button" class="ghost" id="mcan">Cancel</button></div></div>
+<script>
+(function(){
+var r2=function(n){return Math.round((n+Number.EPSILON)*100)/100};
+var f=function(n){return r2(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})};
+var ln=function(a,b,c){return '<div class="ln'+(c?' s':'')+'"><span>'+a+'</span><b>'+b+'</b></div>'};
+var num=function(v){var n=parseFloat(String(v).replace(/,/g,""));return isFinite(n)&&n>0?n:0};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var bn=function(n){return String(n).replace(/\d/g,function(d){return "০১২৩৪৫৬৭৮৯"[d]})};
+var comm=function(a){return a<1001?23:a<=100000?58:115};
+var grand=function(l,t){return '<div class="grand"><span>'+l+'</span><strong>'+f(t)+'</strong></div>'};
+var FN="স্ট্যাম্প শুল্ক, রেজিস্ট্রেশন ফি ও স্থানীয় সরকার কর",AMT="Total amount · মোট মূল্য",AY="ব্যক্তি কর্তৃক দেয় আয়কর";
+var FEES=[["স্ট্যাম্প শুল্ক","Amount × 1.5% − 100",function(a){return a*.015-100}],["রেজিস্ট্রেশন ফি","Amount × 1% + 340",function(a){return a*.01+340}],["স্থানীয় সরকার কর","Amount × 3%",function(a){return a*.03}]];
+function fees(a){var g=0,h="";FEES.forEach(function(p){var b=Math.max(0,r2(p[2](a))),c=comm(b),t=b+c;g+=t;
+h+='<section class="part"><h3>'+p[0]+'</h3><div class="f">'+p[1]+'</div>'+ln("Fee",f(b))+ln("Commission",f(c))+ln("Fee + commission",f(t),1)+'</section>'});
+return{html:h+grand("Fees total",g),total:g}}
+var SL=[["First 500,000",5e5,5],["Next 1,000,000",1e6,10],["Next 2,000,000",2e6,15],["Remaining amount",Infinity,20]];
+function dan(a){var left=a,g=0,h="";SL.forEach(function(s){var t=Math.min(left,s[1]);if(t<=0)return;var r=r2(t*s[2]/100);g+=r;left-=t;
+h+='<section class="part"><h3>'+s[0]+'</h3><div class="f">Amount in slab × '+s[2]+'%</div>'+ln("Amount in slab",f(t))+ln("× "+s[2]+"%",f(r),1)+'</section>'});
+return{html:h+grand("দানকর total",g),total:g}}
+function ayk(a,x){var th=r2(x*35000),p=r2(a*.03),t=Math.max(th,p);
+var h='<section class="part"><h3>'+AY+'</h3><div class="f">Only the higher of x × 35,000 and 3% of the amount is added.</div>'+ln("x × 35,000",f(th))+ln("3% of total amount",f(p))+
+'<div class="note">'+(p>th?'3% of the amount is higher, so the <b>3%</b> is added.':'x × 35,000 is higher (or equal), so <b>x × 35,000</b> is added.')+'</div>'+ln("Added",f(t),1)+'</section>';
+return{html:h+grand(AY,t),total:t}}
+function fixedPart(n,b,c,note){var t=b+c;return{html:'<section class="part"><h3>'+n+'</h3>'+(note?'<div class="f">'+note+'</div>':'')+ln("Amount",f(b))+ln("Commission",f(c))+ln("Total",f(t),1)+'</section>'+grand(n+" total",t),total:t}}
+var heba=function(){return fixedPart("হেবা",900,23)},power=function(){return fixedPart("পাওয়ার",1400,58)};
+function bayna(a){return fixedPart("বায়না",a<=5e5?840:a<=5e6?1340:2340,a<=5e5?23:58,"Up to 500,000: 840 + 23 · 500,001 to 5,000,000: 1,340 + 58 · Above 5,000,000: 2,340 + 58")}
+/* custom formula */
+var OPS={"+":function(a,b){return a+b},"−":function(a,b){return a-b},"×":function(a,b){return a*b},"÷":function(a,b){return a/b}};
+function formula(d){return d.pct>0?"Total "+d.op1+" "+d.pct+"% "+d.op2+" "+f(d.b):"Total "+d.op1+" "+f(d.b)}
+function cres(d,a){var y=null,z,q=d.pct/100;
+if(d.pct>0){y=d.op1=="+"?a*(1+q):d.op1=="−"?a*(1-q):d.op1=="×"?a*q:a/q;z=OPS[d.op2](y,d.b)}else z=OPS[d.op1](a,d.b);
+var bad=!isFinite(z)||(y!==null&&!isFinite(y));if(bad){z=0;if(y!==null&&!isFinite(y))y=0}return{mid:y,val:z,bad:bad}}
+var INC={fees:{head:FN,fn:fees},dan:{head:"দানকর",fn:dan},heba:{head:"হেবা",fn:heba},power:{head:"পাওয়ার",fn:power},bayna:{head:"বায়না",fn:bayna}};
+function customType(d){var nm=esc(d.name),calcs=[{head:"",name:nm,fn:function(a){var r=cres(d,a);
+return{html:'<section class="part"><h3>'+nm+'</h3><div class="f">'+formula(d)+'</div>'+ln("Total amount",f(a))+(r.mid!==null?ln(d.op1+" "+d.pct+"%",f(r.mid)):"")+(r.bad?'<div class="note">Cannot divide by zero, so 0 is used.</div>':"")+ln("Result",f(r.val),1)+'</section>'+grand(nm,r.val),total:r.val}}}];
+(d.inc||[]).forEach(function(k){if(INC[k])calcs.push({head:INC[k].head,name:INC[k].head,fn:INC[k].fn})});
+return{name:nm,title:nm,desc:"আপনার নিজের সেকশন · "+formula(d),custom:1,calcs:calcs,hint:"Enter the total amount. Your formula is applied to it.",empty:"Enter a total amount to see the calculation."}}
+var FC={head:FN,name:FN,fn:fees};
+var TYPES={
+"fees":{name:"স্ট্যাম্প শুল্ক ও ফি",title:FN,desc:"Each fee from the total amount, with its commission, and the total of all three.",calcs:[{head:"",name:FN,fn:fees}],hint:"Commission is set by each fee: 23 if the fee is under 1,001, 58 from 1,001 to 100,000, 115 above 100,000. A fee below 0 shows as 0.",empty:"Enter a total amount to see each fee."},
+"bilyaj-heba":{name:"হেবা বিল এওয়াজ",title:"হেবা বিল এওয়াজ",desc:"দানকর, the three fees and extra charges, from one amount.",extra:1,calcs:[{head:"দানকর",name:"দানকর",fn:dan},FC],hint:"Type the amount once. It is used for দানকর (5%, 10%, 15%, 20% slabs) and for the three fees.",empty:"Enter a total amount to see the calculation."},
+"sab-kobla":{name:"সাফ কবলা",title:"সাফ কবলা",desc:AY+", the three fees and extra charges.",x:1,extra:1,calcs:[{head:AY,name:AY,fn:ayk},FC],hint:"Type x and the total amount once. The amount is used for "+AY+" and for the three fees.",empty:"Enter the total amount to see the calculation."},
+"heba":{name:"হেবা",title:"হেবা",desc:"900 + 23 commission.",inp:false,calcs:[{head:"",name:"হেবা",fn:heba}]},
+"power":{name:"পাওয়ার",title:"পাওয়ার",desc:"1,400 + 58 commission.",inp:false,calcs:[{head:"",name:"পাওয়ার",fn:power}]},
+"bayna":{name:"বায়না",title:"বায়না",desc:"Fee by total amount (840 / 1,340 / 2,340), plus commission.",calcs:[{head:"",name:"বায়না",fn:bayna}],hint:"Up to and including 500,000: 840 + 23. From 500,001 to 5,000,000: 1,340 + 58. Above 5,000,000: 2,340 + 58.",empty:"Enter a total amount to see the fee."}};
+var BUILTIN=["fees","bilyaj-heba","sab-kobla","heba","power","bayna"];
+/* storage */
+var KEY="hisab-v2",CUSTOM=[],ORD=BUILTIN.slice(),SEQ=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify({order:ORD,custom:CUSTOM,seq:SEQ}))}catch(e){}}
+try{var sv=JSON.parse(localStorage.getItem(KEY));if(sv){CUSTOM=Array.isArray(sv.custom)?sv.custom:[];SEQ=sv.seq||0;
+var ids=BUILTIN.concat(CUSTOM.map(function(c){return c.id}));
+if(Array.isArray(sv.order)){var o=sv.order.filter(function(k){return ids.indexOf(k)>=0});ids.forEach(function(k){if(o.indexOf(k)<0)o.push(k)});ORD=o}else ORD=ids}}catch(e){}
+CUSTOM.forEach(function(c){TYPES[c.id]=customType(c)});
+/* extra charges (600) */
+function extra(mount,on){var d=document.createElement("div"),id=mount.parentNode.id+"-x";
+d.innerHTML='<h2 class="block-title">অতিরিক্ত খরচ · Extra charges</h2><section class="input"><label class="chk"><input type="checkbox" checked> Include extra charges</label><label for="'+id+'">Amount</label><div class="row"><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" value="600"><button type="button">Reset 600</button></div><p class="hint">Default is 600. Change the amount, or untick to leave it out of the total.</p></section>';
+mount.appendChild(d);var c=d.querySelector("input[type=checkbox]"),i=d.querySelector("input[type=text]"),b={name:"অতিরিক্ত খরচ · Extra charges",on:false,total:0};
+b.render=function(){var a=num(i.value);b.on=c.checked&&a>0;b.total=b.on?r2(a):0;i.disabled=!c.checked;on()};
+i.addEventListener("input",function(){i.value=i.value.replace(/[^0-9.,]/g,"");b.render()});c.addEventListener("change",b.render);
+d.querySelector("button").addEventListener("click",function(){i.value="600";c.checked=true;b.render()});return b}
+/* added calculation cards */
+function card(key,n,change,remove){var T=TYPES[key],hasIn=T.inp!==false,d=document.createElement("section");d.className="added";
+d.innerHTML='<div class="added-top"><h3>হিসাব '+n+' · '+T.name+'</h3><button class="rm" type="button">Remove</button></div>'+(T.x?'<label>x<input class="wide" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>':'')+(hasIn?'<label>'+AMT+'<input class="wide" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>':'')+'<div class="res"></div>';
+var ins=d.querySelectorAll("input"),res=d.querySelector(".res"),c={el:d,title:"হিসাব "+n+" · "+T.name,total:0,on:false};
+c.render=function(){var a=hasIn?num(ins[ins.length-1].value):1,x=T.x?num(ins[0].value):0;
+if(!a){res.innerHTML='<p class="empty">Enter the total amount.</p>';c.total=0;c.on=false}else{var h="",t=0;T.calcs.forEach(function(k){var r=k.fn(a,x);h+=(k.head?'<h2 class="block-title">'+k.head+'</h2>':'')+r.html;t+=r.total});res.innerHTML=h+ln("এই হিসাবের মোট",f(t),1);c.total=t;c.on=true}change()};
+ins.forEach(function(i){i.addEventListener("input",function(){i.value=i.value.replace(/[^0-9.,]/g,"");c.render()})});
+d.querySelector(".rm").addEventListener("click",function(){remove(c)});c.render();return c}
+/* section pages */
+var FILL={};
+function mkPage(id,title){var el=document.createElement("main");el.id=id;el.hidden=true;el.innerHTML='<a class="back" href="#home">← Home</a><br><h1 class="title">'+title+'</h1><div class="m"></div>';document.body.appendChild(el)}
+function page(id){var T=TYPES[id],m=document.querySelector("#"+id+" .m"),hasIn=T.inp!==false,inp=document.createElement("div"),res=document.createElement("div"),tog=document.createElement("div"),eb,mt=0,mon=false,cards=[],cnt=0,ins=[];
+if(hasIn){inp.innerHTML='<section class="input">'+(T.x?'<label for="'+id+'-0">x</label><div class="row"><input id="'+id+'-0" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></div>':'')+'<label for="'+id+'-1">'+AMT+'</label><div class="row"><input id="'+id+'-1" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><button type="button">Clear</button></div><p class="hint">'+T.hint+'</p></section>';
+m.appendChild(inp);ins=inp.querySelectorAll("input")}
+m.appendChild(res);
+if(T.extra)eb=extra(m,render);
+m.appendChild(tog);
+var add=document.createElement("div");
+add.innerHTML='<h2 class="block-title">আরেকটি হিসাব যোগ করুন</h2><section class="input"><p class="hint" style="margin:0 0 10px">Add a new calculation with its own total amount. Add as many as you need.</p><div class="opts"></div></section><div class="cards"></div><div class="overall"></div>';
+m.appendChild(add);
+var cw=add.querySelector(".cards"),ov=add.querySelector(".overall"),op=add.querySelector(".opts");
+FILL[id]=function(){op.innerHTML="";Object.keys(TYPES).forEach(function(k){var b=document.createElement("button");b.type="button";b.innerHTML="+ "+TYPES[k].name;
+b.addEventListener("click",function(){cnt++;var c=card(k,cnt,upd,function(x){cards.splice(cards.indexOf(x),1);x.el.remove();upd()});cards.push(c);cw.appendChild(c.el);upd();var q=c.el.querySelector("input");if(q)q.focus()});op.appendChild(b)})};
+FILL[id]();
+function upd(){if(!cards.some(function(c){return c.on})){ov.innerHTML="";return}
+var t=mt,l=ln("মূল হিসাব",mon?f(mt):"—");cards.forEach(function(c){t+=c.total;l+=ln(c.title,c.on?f(c.total):"—")});
+ov.innerHTML='<h2 class="block-title">সর্বমোট · Overall total</h2><section class="part">'+l+ln("Sum",f(t),1)+'</section>'+grand("Overall total",t)}
+function render(){var a=hasIn?num(ins[ins.length-1].value):1,x=T.x?num(ins[0].value):0;
+if(!a){res.innerHTML='<p class="empty">'+T.empty+'</p>';tog.innerHTML="";mt=0;mon=false;upd();return}
+var sum=0,h="",l="";T.calcs.forEach(function(c){var r=c.fn(a,x);h+=(c.head?'<h2 class="block-title">'+c.head+'</h2>':'')+r.html;sum+=r.total;l+=ln(c.name,f(r.total))});
+res.innerHTML=h;
+if(eb){if(eb.on){sum+=eb.total;l+=ln(eb.name,f(eb.total))}
+tog.innerHTML='<h2 class="block-title">Together</h2><section class="part">'+l+ln("Sum",f(sum),1)+'</section>'+grand("All together",sum)}
+mt=sum;mon=true;upd()}
+if(hasIn){ins.forEach(function(i){i.addEventListener("input",function(){i.value=i.value.replace(/[^0-9.,]/g,"");render()})});
+inp.querySelector("button").addEventListener("click",function(){ins.forEach(function(i){i.value=""});render();ins[0].focus()})}
+if(eb)eb.render();else render()}
+function refill(){Object.keys(FILL).forEach(function(k){FILL[k]()})}
+BUILTIN.concat(CUSTOM.map(function(c){return c.id})).forEach(function(id){mkPage(id,TYPES[id].title);page(id)});
+/* home list: hold + drag to reorder, hold still for custom menu */
+var list=document.getElementById("list"),G=null,SUP=false,MK=null;
+function home(){list.innerHTML="";ORD.forEach(function(k,p){var T=TYPES[k],w=document.createElement("div");w.className="wrap";w.setAttribute("data-k",k);
+w.innerHTML='<a class="entry" href="#'+k+'"><small>অংশ '+bn(p+1)+(T.custom?' · নিজের সেকশন':'')+'</small><h2>'+T.title+'</h2><p>'+T.desc+'</p></a>';list.appendChild(w)})}
+function reorder(y){var w=G.w,kids=[].slice.call(list.children),wi=kids.indexOf(w);
+if(y<90)window.scrollBy(0,-12);else if(y>innerHeight-90)window.scrollBy(0,12);
+for(var i=0;i<kids.length;i++){var s=kids[i];if(s===w)continue;var r=s.getBoundingClientRect(),mid=r.top+r.height/2;
+if(wi<i&&y>mid){list.insertBefore(w,s.nextSibling);return}
+if(wi>i&&y<mid){list.insertBefore(w,s);return}}}
+list.addEventListener("pointerdown",function(e){var w=e.target.closest(".wrap");if(!w||(e.pointerType=="mouse"&&e.button!==0))return;
+var g=G={w:w,sx:e.clientX,sy:e.clientY,lifted:false,moved:false};
+g.t=setTimeout(function(){g.lifted=true;w.classList.add("lift");try{navigator.vibrate&&navigator.vibrate(15)}catch(x){}},450)});
+document.addEventListener("pointermove",function(e){if(!G)return;var dx=e.clientX-G.sx,dy=e.clientY-G.sy;
+if(!G.lifted){if(Math.abs(dx)>10||Math.abs(dy)>10){clearTimeout(G.t);G=null}return}
+if(Math.abs(dx)>8||Math.abs(dy)>8)G.moved=true;if(G.moved)reorder(e.clientY)});
+function end(cancel){if(!G)return;clearTimeout(G.t);var g=G;G=null;g.w.classList.remove("lift");if(!g.lifted)return;
+SUP=true;setTimeout(function(){SUP=false},350);
+if(g.moved){ORD=[].map.call(list.children,function(x){return x.getAttribute("data-k")});save();home()}
+else if(!cancel&&TYPES[g.w.getAttribute("data-k")].custom)openMenu(g.w.getAttribute("data-k"))}
+document.addEventListener("pointerup",function(){end(false)});document.addEventListener("pointercancel",function(){end(true)});
+list.addEventListener("click",function(e){if(SUP){e.preventDefault();e.stopPropagation()}},true);
+list.addEventListener("contextmenu",function(e){e.preventDefault()});
+list.addEventListener("touchmove",function(e){if(G&&G.lifted)e.preventDefault()},{passive:false});
+home();
+/* menu */
+var menu=document.getElementById("menu"),mdel=document.getElementById("mdel");
+function openMenu(k){MK=k;document.getElementById("mt").innerHTML=TYPES[k].title;mdel.innerHTML="মুছে ফেলুন · Delete";mdel.setAttribute("data-c","");menu.hidden=false}
+function closeMenu(){menu.hidden=true;MK=null}
+document.getElementById("mcan").addEventListener("click",closeMenu);menu.addEventListener("click",function(e){if(e.target===menu)closeMenu()});
+mdel.addEventListener("click",function(){if(!mdel.getAttribute("data-c")){mdel.setAttribute("data-c","1");mdel.innerHTML="নিশ্চিত করুন · Tap again to delete";return}
+var k=MK;CUSTOM=CUSTOM.filter(function(c){return c.id!=k});delete TYPES[k];delete FILL[k];ORD=ORD.filter(function(x){return x!=k});
+var el=document.getElementById(k);if(el)el.remove();save();home();refill();closeMenu()});
+document.getElementById("mupd").addEventListener("click",function(){var k=MK;closeMenu();startWiz(k);location.hash="#create"});
+/* builder wizard */
+var W=null,wiz=document.getElementById("wiz");
+function startWiz(id){var d=id?JSON.parse(JSON.stringify(CUSTOM.filter(function(c){return c.id==id})[0])):{name:"",sample:0,op1:"+",pct:0,op2:"+",b:0,inc:[]};W={d:d,edit:id||null,step:0};drawWiz()}
+document.getElementById("mk").addEventListener("click",function(){startWiz(null)});
+function steps(){return["desc","amt","op1","pct"].concat(W.d.pct>0?["op2"]:[]).concat(["b","save"])}
+function opsHtml(c){return'<div class="ops">'+["+","−","÷","×"].map(function(o){return'<button type="button" data-o="'+o+'" class="'+(o==c?"on":"")+'">'+o+'</button>'}).join("")+'</div>'}
+function numIn(el,fn){el.addEventListener("input",function(){el.value=el.value.replace(/[^0-9.,]/g,"");fn(num(el.value))})}
+function drawWiz(){var d=W.d,S=steps();if(W.step>=S.length)W.step=S.length-1;var k=S[W.step],c="";
+if(k=="desc")c='<label for="w1">Description · বিবরণ</label><div class="row"><input id="w1" type="text" maxlength="60" placeholder="Name of your section" value="'+esc(d.name)+'"></div><p class="hint">This name is shown on the home page.</p>';
+if(k=="amt")c='<label for="w1">'+AMT+'</label><div class="row"><input id="w1" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(d.sample||"")+'"></div><p class="hint">A sample amount to try your formula. You will type the real amount when you use the section.</p>';
+if(k=="op1")c='<label>'+(d.pct>0?"Choose a mathematical symbol (before the percent)":"Choose a mathematical symbol")+'</label>'+opsHtml(d.op1);
+if(k=="pct")c='<label for="w1">How many percent do you want to calculate?</label><div class="row"><input id="w1" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5" value="'+(d.pct||"")+'"><button type="button" id="wn">None</button></div><p class="hint">Tap None to skip. If you skip, the second symbol step is left out.</p>';
+if(k=="op2")c='<label>Choose another mathematical symbol</label>'+opsHtml(d.op2);
+if(k=="b")c='<label for="w1">Amount</label><div class="row"><input id="w1" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="'+(d.b||"")+'"></div><p class="hint">The amount your total is combined with.</p>';
+if(k=="save"){var a=d.sample,r=cres(d,a||0);c='<div class="note"><b>'+formula(d)+'</b>'+(a?'<br>With '+f(a)+' → '+f(r.val):'')+'</div><label style="margin-top:14px">Combine with other calculations (they use the same total amount)</label>'+Object.keys(INC).map(function(i){return'<label class="chk"><input type="checkbox" data-i="'+i+'"'+(d.inc.indexOf(i)>=0?" checked":"")+'> '+INC[i].head+'</label>'}).join("")}
+wiz.innerHTML='<div class="steps">Step '+(W.step+1)+' of '+S.length+'</div><section class="input">'+c+'<div class="err" id="we"></div></section><div class="nav">'+(W.step>0?'<button type="button" class="ghost" id="wb">← Back</button>':'')+'<button type="button" id="wx">'+(k=="save"?(W.edit?"আপডেট · Update":"সেভ · Save"):"Next →")+'</button></div>';
+var w1=wiz.querySelector("#w1"),err=wiz.querySelector("#we");
+if(k=="desc")w1.addEventListener("input",function(){d.name=w1.value});
+if(k=="amt")numIn(w1,function(v){d.sample=v});
+if(k=="b")numIn(w1,function(v){d.b=v});
+if(k=="pct"){numIn(w1,function(v){d.pct=v});wiz.querySelector("#wn").addEventListener("click",function(){d.pct=0;w1.value=""})}
+wiz.querySelectorAll(".ops button").forEach(function(b){b.addEventListener("click",function(){d[k=="op1"?"op1":"op2"]=b.getAttribute("data-o");wiz.querySelectorAll(".ops button").forEach(function(x){x.classList.toggle("on",x===b)})})});
+wiz.querySelectorAll("[data-i]").forEach(function(b){b.addEventListener("change",function(){d.inc=[].filter.call(wiz.querySelectorAll("[data-i]"),function(x){return x.checked}).map(function(x){return x.getAttribute("data-i")})})});
+var bk=wiz.querySelector("#wb");if(bk)bk.addEventListener("click",function(){W.step--;drawWiz()});
+wiz.querySelector("#wx").addEventListener("click",function(){
+if(k=="desc"&&!d.name.trim()){err.textContent="Please write a description.";return}
+if(k!="save"){W.step++;drawWiz();return}
+var last=d.pct>0?d.op2:d.op1;if((last=="×"||last=="÷")&&!d.b){err.textContent="Enter an amount (it cannot be 0 with × or ÷).";return}
+d.name=d.name.trim();if(!d.pct)d.op2="+";
+if(W.edit){CUSTOM=CUSTOM.map(function(c){return c.id==W.edit?Object.assign({},d,{id:W.edit}):c});d.id=W.edit}
+else{SEQ++;d.id="c"+SEQ;CUSTOM.push(d);ORD.push(d.id)}
+var id=d.id;TYPES[id]=customType(d);var old=document.getElementById(id);if(old)old.remove();delete FILL[id];mkPage(id,TYPES[id].title);page(id);
+save();home();refill();W=null;location.hash="#home"})}
+/* routing */
+function route(){var h=location.hash.replace("#",""),el=h&&document.getElementById(h);if(!el||el.tagName!="MAIN")h="landing";
+if(h=="create"&&!W)startWiz(null);
+[].forEach.call(document.querySelectorAll("body > main"),function(x){x.hidden=x.id!==h});window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+})();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
