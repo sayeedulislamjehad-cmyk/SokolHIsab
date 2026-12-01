@@ -97,9 +97,10 @@ var comm=function(a){return a<1001?23:a<=100000?58:115};
 var grand=function(l,t){return '<div class="grand"><span>'+l+'</span><strong>'+f(t)+'</strong></div>'};
 var FN="স্ট্যাম্প শুল্ক, রেজিস্ট্রেশন ফি ও স্থানীয় সরকার কর",AMT="Total amount · মোট মূল্য",AY="ব্যক্তি কর্তৃক দেয় আয়কর";
 var FEES=[["স্ট্যাম্প শুল্ক","Amount × 1.5% − 100",function(a){return a*.015-100}],["রেজিস্ট্রেশন ফি","Amount × 1% + 340",function(a){return a*.01+340}],["স্থানীয় সরকার কর","Amount × 3%",function(a){return a*.03}]];
-function fees(a){var g=0,h="";FEES.forEach(function(p){var b=Math.max(0,r2(p[2](a))),c=comm(b),t=b+c;g+=t;
+function feesOf(ix){return function(a){var g=0,h="";FEES.forEach(function(p,n){if(ix.indexOf(n)<0)return;var b=Math.max(0,r2(p[2](a))),c=comm(b),t=b+c;g+=t;
 h+='<section class="part"><h3>'+p[0]+'</h3><div class="f">'+p[1]+'</div>'+ln("Fee",f(b))+ln("Commission",f(c))+ln("Fee + commission",f(t),1)+'</section>'});
-return{html:h+grand("Fees total",g),total:g}}
+return{html:h+grand("Fees total",g),total:g}}}
+var fees=feesOf([0,1,2]),feesPW=feesOf([0,1]),feesND=feesOf([1,2]);
 var SL=[["First 500,000",5e5,5],["Next 1,000,000",1e6,10],["Next 2,000,000",2e6,15],["Remaining amount",Infinity,20]];
 function dan(a){var left=a,g=0,h="";SL.forEach(function(s){var t=Math.min(left,s[1]);if(t<=0)return;var r=r2(t*s[2]/100);g+=r;left-=t;
 h+='<section class="part"><h3>'+s[0]+'</h3><div class="f">Amount in slab × '+s[2]+'%</div>'+ln("Amount in slab",f(t))+ln("× "+s[2]+"%",f(r),1)+'</section>'});
@@ -117,7 +118,7 @@ function formula(d){return d.pct>0?"Total "+d.op1+" "+d.pct+"% "+d.op2+" "+f(d.b
 function cres(d,a){var y=null,z,q=d.pct/100;
 if(d.pct>0){y=d.op1=="+"?a*(1+q):d.op1=="−"?a*(1-q):d.op1=="×"?a*q:a/q;z=OPS[d.op2](y,d.b)}else z=OPS[d.op1](a,d.b);
 var bad=!isFinite(z)||(y!==null&&!isFinite(y));if(bad){z=0;if(y!==null&&!isFinite(y))y=0}return{mid:y,val:z,bad:bad}}
-var INC={fees:{head:FN,fn:fees},dan:{head:"দানকর",fn:dan},heba:{head:"হেবা",fn:heba},power:{head:"পাওয়ার",fn:power},bayna:{head:"বায়না",fn:bayna}};
+var INC={fees:{head:FN,fn:fees},feesPW:{head:"পণ্য মূল্য পাওয়ার",fn:feesPW},feesND:{head:"না-দাবি",fn:feesND},dan:{head:"দানকর",fn:dan},heba:{head:"হেবা",fn:heba},power:{head:"পাওয়ার",fn:power},bayna:{head:"বায়না",fn:bayna}};
 function customType(d){var nm=esc(d.name),calcs=[{head:"",name:nm,fn:function(a){var r=cres(d,a);
 return{html:'<section class="part"><h3>'+nm+'</h3><div class="f">'+formula(d)+'</div>'+ln("Total amount",f(a))+(r.mid!==null?ln(d.op1+" "+d.pct+"%",f(r.mid)):"")+(r.bad?'<div class="note">Cannot divide by zero, so 0 is used.</div>':"")+ln("Result",f(r.val),1)+'</section>'+grand(nm,r.val),total:r.val}}}];
 (d.inc||[]).forEach(function(k){if(INC[k])calcs.push({head:INC[k].head,name:INC[k].head,fn:INC[k].fn})});
@@ -129,8 +130,10 @@ var TYPES={
 "sab-kobla":{name:"সাফ কবলা",title:"সাফ কবলা",desc:AY+", the three fees and extra charges.",x:1,extra:1,calcs:[{head:AY,name:AY,fn:ayk},FC],hint:"Type x and the total amount once. The amount is used for "+AY+" and for the three fees.",empty:"Enter the total amount to see the calculation."},
 "heba":{name:"হেবা",title:"হেবা",desc:"900 + 23 commission.",inp:false,calcs:[{head:"",name:"হেবা",fn:heba}]},
 "power":{name:"পাওয়ার",title:"পাওয়ার",desc:"1,400 + 58 commission.",inp:false,calcs:[{head:"",name:"পাওয়ার",fn:power}]},
-"bayna":{name:"বায়না",title:"বায়না",desc:"Fee by total amount (840 / 1,340 / 2,340), plus commission.",calcs:[{head:"",name:"বায়না",fn:bayna}],hint:"Up to and including 500,000: 840 + 23. From 500,001 to 5,000,000: 1,340 + 58. Above 5,000,000: 2,340 + 58.",empty:"Enter a total amount to see the fee."}};
-var BUILTIN=["fees","bilyaj-heba","sab-kobla","heba","power","bayna"];
+"bayna":{name:"বায়না",title:"বায়না",desc:"Fee by total amount (840 / 1,340 / 2,340), plus commission.",calcs:[{head:"",name:"বায়না",fn:bayna}],hint:"Up to and including 500,000: 840 + 23. From 500,001 to 5,000,000: 1,340 + 58. Above 5,000,000: 2,340 + 58.",empty:"Enter a total amount to see the fee."},
+"pon-mullo-power":{name:"পণ্য মূল্য পাওয়ার",title:"পণ্য মূল্য পাওয়ার",desc:"Stamp duty and registration fee, each with its commission.",calcs:[{head:"",name:"পণ্য মূল্য পাওয়ার",fn:feesPW}],hint:"Stamp duty (amount × 1.5% − 100) and registration fee (amount × 1% + 340), each with its commission.",empty:"Enter a total amount to see each fee."},
+"na-dabi":{name:"না-দাবি",title:"না-দাবি",desc:"Registration fee and local government tax, each with its commission.",calcs:[{head:"",name:"না-দাবি",fn:feesND}],hint:"Registration fee (amount × 1% + 340) and local government tax (amount × 3%), each with its commission.",empty:"Enter a total amount to see each fee."}};
+var BUILTIN=["fees","bilyaj-heba","sab-kobla","heba","power","bayna","pon-mullo-power","na-dabi"];
 /* storage */
 var KEY="hisab-v2",CUSTOM=[],ORD=BUILTIN.slice(),SEQ=0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify({order:ORD,custom:CUSTOM,seq:SEQ}))}catch(e){}}
@@ -140,11 +143,11 @@ if(Array.isArray(sv.order)){var o=sv.order.filter(function(k){return ids.indexOf
 CUSTOM.forEach(function(c){TYPES[c.id]=customType(c)});
 /* extra charges (600) */
 function extra(mount,on){var d=document.createElement("div"),id=mount.parentNode.id+"-x";
-d.innerHTML='<h2 class="block-title">অতিরিক্ত খরচ · Extra charges</h2><section class="input"><label class="chk"><input type="checkbox" checked> Include extra charges</label><label for="'+id+'">Amount</label><div class="row"><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" value="600"><button type="button">Reset 600</button></div><p class="hint">Default is 600. Change the amount, or untick to leave it out of the total.</p></section>';
+d.innerHTML='<h2 class="block-title">অতিরিক্ত খরচ · Extra charges</h2><section class="input"><label class="chk"><input type="checkbox" checked> Include extra charges</label><label for="'+id+'">Amount</label><div class="row"><input id="'+id+'" type="text" inputmode="decimal" autocomplete="off" value="0"><button type="button">Reset to 0</button></div><p class="hint">Default is 0. Type an amount to add it to the total, or untick to leave it out.</p></section>';
 mount.appendChild(d);var c=d.querySelector("input[type=checkbox]"),i=d.querySelector("input[type=text]"),b={name:"অতিরিক্ত খরচ · Extra charges",on:false,total:0};
 b.render=function(){var a=num(i.value);b.on=c.checked&&a>0;b.total=b.on?r2(a):0;i.disabled=!c.checked;on()};
 i.addEventListener("input",function(){i.value=i.value.replace(/[^0-9.,]/g,"");b.render()});c.addEventListener("change",b.render);
-d.querySelector("button").addEventListener("click",function(){i.value="600";c.checked=true;b.render()});return b}
+d.querySelector("button").addEventListener("click",function(){i.value="0";c.checked=true;b.render()});return b}
 /* added calculation cards */
 function card(key,n,change,remove){var T=TYPES[key],hasIn=T.inp!==false,d=document.createElement("section");d.className="added";
 d.innerHTML='<div class="added-top"><h3>হিসাব '+n+' · '+T.name+'</h3><button class="rm" type="button">Remove</button></div>'+(T.x?'<label>x<input class="wide" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>':'')+(hasIn?'<label>'+AMT+'<input class="wide" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>':'')+'<div class="res"></div>';
